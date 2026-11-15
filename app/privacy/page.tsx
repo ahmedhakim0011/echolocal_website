@@ -21,7 +21,7 @@ export default function Privacy() {
         <ul className="check">
           <li>Your recordings and transcripts stay on your phone, and we never receive them.</li>
           <li>There is no account, analytics, advertising or crash reporting in the app.</li>
-          <li>The app goes online only when you download a larger model, or buy or restore Pro.</li>
+          <li>The app goes online only when you download an optional model, or buy or restore Pro.</li>
           <li>Anything you export or share is your own copy, and it is not encrypted by EchoLocal.</li>
         </ul>
       </div>
@@ -35,7 +35,8 @@ export default function Privacy() {
             <thead><tr><th scope="col">Data</th><th scope="col">Do we receive it?</th><th scope="col">Where it goes</th></tr></thead>
             <tbody>
               <tr><th scope="row">Microphone audio</th><td>No</td><td>Encrypted on your device</td></tr>
-              <tr><th scope="row">Imported audio</th><td>No</td><td>Copied, converted and encrypted on your device. Your original file is not changed</td></tr>
+              <tr><th scope="row">Imported audio and video</th><td>No</td><td>Only the audio is copied, converted and encrypted on your device. Your original file is not changed</td></tr>
+              <tr><th scope="row">Speaker labels, summaries, bookmarks, custom words</th><td>No</td><td>Made and stored encrypted on your device</td></tr>
               <tr><th scope="row">Transcripts</th><td>No</td><td>Encrypted on your device</td></tr>
               <tr><th scope="row">Settings</th><td>No</td><td>On your device</td></tr>
               <tr><th scope="row">Exports</th><td>No</td><td>Only where you send them, through the share sheet or a save dialog</td></tr>
@@ -47,9 +48,11 @@ export default function Privacy() {
         <h2>When the app uses the internet</h2>
         <p>Only in two cases, and only when you ask:</p>
         <ul>
-          <li><strong>Downloading a model.</strong> The app makes an HTTPS request to the service hosting the model file, currently Hugging Face. That service can see your IP address and which model you requested, as with any download, and handles that information under its own policies. The request contains none of your audio or text.</li>
+          <li><strong>Downloading a model.</strong> This covers the larger speech models, the speaker-label models and the open summary model. The app makes an HTTPS request to the service hosting the model file, currently Hugging Face. That service can see your IP address and which model you requested, as with any download, and handles that information under its own policies. The request contains none of your audio or text.</li>
           <li><strong>Buying or restoring Pro.</strong> This goes through the App Store or Google Play, under Apple’s or Google’s terms and privacy policies. We don’t receive your payment details.</li>
         </ul>
+
+        <p>Summaries on iPhones with Apple Intelligence use Apple’s on-device model through the system, not a server. The app does not use Apple’s Private Cloud Compute or any other online model.</p>
 
         <h2>How your data is protected</h2>
         <p>Recordings and transcripts are encrypted with AES-256 on your device, with keys held in its secure storage. You can also add an app lock using Face ID, Touch ID, your device’s biometrics or passcode.</p>
@@ -69,6 +72,7 @@ export default function Privacy() {
             <thead><tr><th scope="col">Permission</th><th scope="col">Why</th><th scope="col">When</th></tr></thead>
             <tbody>
               <tr><th scope="row">Microphone</th><td>Live transcription</td><td>Your first recording, after an explanation in the app</td></tr>
+              <tr><th scope="row">Photo library</th><td>Choosing a video to transcribe</td><td>Only when you pick a video, through the system picker</td></tr>
               <tr><th scope="row">Face ID or biometrics</th><td>App lock</td><td>Only if you turn it on</td></tr>
               <tr><th scope="row">Background audio (iOS), foreground service (Android)</th><td>Keep recording with the screen locked</td><td>Only while recording. Android shows a notification</td></tr>
               <tr><th scope="row">Internet (Android)</th><td>Model download and purchases</td><td>Granted automatically when you install</td></tr>

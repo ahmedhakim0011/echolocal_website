@@ -6,7 +6,7 @@ export const site = {
   name: 'EchoLocal',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://echolocal.ahmedbuildapps.com').replace(/\/$/, ''),
   description:
-    'Record or import audio and get timestamped, editable text. EchoLocal runs on your phone, with no account and no upload.',
+    'Offline transcription app for iPhone and Android. Turn speech, video and voice memos into text, with live captions and summaries. No account, no upload.',
   /** The company or person publishing the app. Shown in the privacy policy and terms. */
   legalName: 'ahmedbuildapps' as string | null,
   /** Public support and privacy address. */
@@ -18,4 +18,4 @@ export const site = {
   playStoreUrl: null as string | null,
 };
 
-export const LEGAL_UPDATED = '5 November 2026';
+export const LEGAL_UPDATED = '15 November 2026';

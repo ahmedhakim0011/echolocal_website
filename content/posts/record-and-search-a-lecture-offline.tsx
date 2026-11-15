@@ -45,7 +45,7 @@ export default function Post() {
       />
 
       <Callout title="Files recorded elsewhere" tone="sage">
-        <p>You can also import MP3, M4A, WAV, AAC and FLAC files, such as a recording your lecturer shared. The free plan handles imported files up to 15 minutes, and Pro has no length limit. Live dictation is unlimited on both.</p>
+        <p>You can also import audio and video files, such as a recording or lecture video your lecturer shared. The free plan handles imported files up to 15 minutes, and Pro has no length limit. Live dictation is unlimited on both.</p>
       </Callout>
 
       <h2>Turning a transcript into revision</h2>
@@ -58,6 +58,7 @@ export default function Post() {
           <><strong>Export what you want to keep.</strong> There’s no cloud copy, so if you lose the phone your library goes with it. Export the important transcripts as TXT or Markdown, and put them with your notes.</>,
         ]}
       />
+      <p>Two newer features help here too: tap <strong>Mark this moment</strong> during the lecture to bookmark it, and ask for an <Link href="/features/ai-meeting-notes/">on-device summary</Link> afterwards. More in our <Link href="/use-cases/lecture-transcription/">guide to lecture transcription</Link>.</p>
       <p><Link href="/">EchoLocal</Link> handles all of this on the free plan, with no account and no upload. It works in 19 languages, and accuracy varies by language, voice and room, so try it on a short recording before you rely on it for a whole term.</p>
     </>
   );

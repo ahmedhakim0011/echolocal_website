@@ -1,6 +1,11 @@
 import Link from 'next/link';
 import { Icon } from './Icons';
 import { site } from '@/lib/site';
+import { featurePages } from '@/content/pages/features';
+import { useCasePages } from '@/content/pages/use-cases';
+import { comparePages } from '@/content/pages/compare';
+
+const pathOf = (p: { section: string; slug: string }) => `/${p.section}/${p.slug}/`;
 
 function Brand() {
   return (
@@ -16,8 +21,8 @@ export function Nav() {
     <header className="nav">
       <Brand />
       <nav className="nav-links" aria-label="Sections">
-        <Link href="/#how">How it works</Link>
-        <Link href="/#languages">Languages</Link>
+        <Link href="/features/">Features</Link>
+        <Link href="/use-cases/">Use cases</Link>
         <Link href="/#pricing">Pricing</Link>
         <Link href="/#faq">FAQ</Link>
         <Link href="/blog/">Blog</Link>
@@ -32,7 +37,14 @@ export function Footer() {
     <footer className="foot">
       <div className="wrap foot-inner">
         <Brand />
+        <nav className="foot-links" aria-label="Features">
+          {featurePages.map((p) => <Link key={p.slug} href={pathOf(p)}>{p.name}</Link>)}
+        </nav>
+        <nav className="foot-links" aria-label="Use cases and comparisons">
+          {[...useCasePages, ...comparePages].map((p) => <Link key={p.slug} href={pathOf(p)}>{p.name}</Link>)}
+        </nav>
         <nav className="foot-links" aria-label="Site">
+          <Link href="/features/">All features</Link>
           <Link href="/blog/">Blog</Link>
           <Link href="/support/">Support</Link>
           <Link href="/privacy/">Privacy</Link>

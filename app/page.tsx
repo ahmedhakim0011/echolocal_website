@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/Icons';
 import { JsonLd, Stores } from '@/components/Chrome';
@@ -6,11 +7,26 @@ import TranscriptDemo from '@/components/landing/TranscriptDemo';
 import LandingMotion from '@/components/landing/LandingMotion';
 import { Screen } from '@/components/Screen';
 import { posts } from '@/lib/posts';
+import { site } from '@/lib/site';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const STEPS = [
-  { screen: 'record', title: 'Speak, or bring a file.', text: 'Dictate and watch the text appear as you talk, or import MP3, M4A, WAV, AAC and FLAC. Silence is skipped automatically.', alt: 'The record screen with a large record button.' },
-  { screen: 'library', title: 'Everything lands in one library.', text: 'Titles, dates and durations in one list, with full-text search across every transcript you have saved.', alt: 'The transcript library, listing saved recordings with their durations.' },
+  { screen: 'record', title: 'Speak, or bring a file.', text: 'Dictate and watch the text appear as you talk, or import audio and video: voice memos, WhatsApp voice notes, MP3, M4A, MP4, MOV and more. Silence is skipped automatically.', alt: 'The record screen with a large record button.' },
+  { screen: 'library', title: 'Everything lands in one library.', text: 'Titles, dates and durations in one list, with full-text search across every transcript. Add speaker labels, bookmarks and an on-device summary to any of them.', alt: 'The transcript library, listing saved recordings with their durations.' },
   { screen: 'models', title: 'Pick the model that fits your phone.', text: 'Tiny comes installed and works right away. Larger models take a one-time download and are more accurate.', alt: 'The model list showing Tiny, Base, Small and Medium with their download sizes.' },
+];
+
+const FEATURES = [
+  { href: '/features/live-captions/', title: 'Live captions', text: 'Full-screen captions with large text and type-to-reply, for deaf and hard-of-hearing people.', isNew: true },
+  { href: '/features/speaker-identification/', title: 'Speaker labels', text: 'See who said what. Rename a speaker once and it changes everywhere.', isNew: true },
+  { href: '/features/ai-meeting-notes/', title: 'On-device summaries', text: 'A summary and action items from any transcript, written by an AI model on your phone.', isNew: true },
+  { href: '/features/translate-audio-to-english/', title: 'Translate to English', text: 'Speech in 18 other languages, written out in English, live or from a file.', isNew: true },
+  { href: '/features/transcribe-video-to-text/', title: 'Video to text', text: 'MP4, MOV, MKV, WebM and more. Only the audio is kept, and nothing is uploaded.', isNew: true },
+  { href: '/features/whatsapp-voice-message-to-text/', title: 'WhatsApp voice notes', text: 'Share a voice message to EchoLocal and read it, in its language or in English.', isNew: true },
+  { href: '/features/voice-memo-to-text/', title: 'Voice memo to text', text: 'Transcribe Voice Memos and Android recordings of any length, in 19 languages.' },
+  { href: '/features/srt-subtitle-generator/', title: 'SRT and VTT subtitles', text: 'Timed subtitles from any video, with line-length and cue settings and speaker tags.' },
+  { href: '/features/offline-transcription/', title: 'Offline transcription', text: 'Whisper runs on the phone. Encrypted with AES-256, no account, works in airplane mode.' },
 ];
 
 const LANGUAGES: { native: string; name?: string; lang: string; rtl?: boolean }[] = [
@@ -36,13 +52,16 @@ const LANGUAGES: { native: string; name?: string; lang: string; rtl?: boolean }[
 ];
 
 const FAQ = [
-  { q: 'Does anything I record leave my phone?', a: 'No. Audio and transcripts stay on the device unless you export or share them yourself. The app only goes online when you download a larger model or buy or restore Pro.' },
+  { q: 'What is EchoLocal?', a: 'EchoLocal is an offline transcription app for iPhone and Android. It turns speech, audio files and videos into timestamped, editable text using the Whisper model on your phone, and adds live captions, speaker labels, summaries and translation to English, with no account and no upload.' },
+  { q: 'Does anything I record leave my phone?', a: 'No. Audio and transcripts stay on the device unless you export or share them yourself. The app only goes online when you download an optional model (a larger speech model, speaker labels or summaries), or buy or restore Pro.' },
   { q: 'Do I need an account?', a: 'No. There is no sign-up and nothing to log in to.' },
   { q: 'How is my data stored?', a: 'Recordings and transcripts are encrypted with AES-256 on your phone, with the keys held in its secure storage. You can also turn on an app lock.' },
   { q: 'What happens if I lose my phone or delete the app?', a: 'There is no cloud copy, so your transcripts go with it. Export anything you want to keep somewhere else.' },
   { q: 'How accurate is it?', a: 'It depends on the language, the speaker, the recording and the model. Larger models are more accurate. Try your own audio on Tiny and Base, which are free.' },
   { q: 'Is it HIPAA compliant?', a: 'EchoLocal has no HIPAA or SOC 2 certification. Keeping audio on the device can support your obligations, but check with your compliance team before using it for regulated work.' },
-  { q: 'Which phones does it run on?', a: 'iPhones on iOS 16 or later and Android phones on Android 10 or later. If a model is too large for your phone\'s memory, the app marks it "Not recommended" and says why.' },
+  { q: 'Which phones does it run on?', a: 'iPhones and iPads on iOS 16.4 or later and Android phones on Android 10 or later. If a model is too large for your phone\'s memory, the app marks it "Not recommended" and says why. Summaries need Apple Intelligence on iOS 26, or a phone with about 6 GB of memory.' },
+  { q: 'Is there a subscription?', a: 'No. The free plan has no time limit. Pro is a one-time purchase that adds the larger models, files of any length, batch import and SRT and VTT subtitles.' },
+  { q: 'Can it transcribe video and WhatsApp voice messages?', a: 'Yes. Import MP4, MOV, MKV, WebM and other videos, or share a WhatsApp voice note to EchoLocal. Only the audio is used, and it is transcribed on the phone.' },
 ];
 
 export default function Home() {
@@ -52,17 +71,35 @@ export default function Home() {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          '@graph': [
+            { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: `${site.url}/`, logo: `${site.url}/assets/brand/apple-touch-icon.png` },
+            { '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, publisher: { '@id': `${site.url}/#org` }, inLanguage: 'en' },
+            {
+              '@type': 'MobileApplication',
+              '@id': `${site.url}/#app`,
+              name: site.name,
+              url: `${site.url}/`,
+              description: 'Offline transcription app for iPhone and Android. Turns speech, audio and video into timestamped, editable text on the device, with live captions, speaker labels, on-device summaries, translation to English and SRT/VTT export. No account and no upload.',
+              applicationCategory: 'ProductivityApplication',
+              operatingSystem: 'iOS 16.4 or later, Android 10 or later',
+              publisher: { '@id': `${site.url}/#org` },
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free to download. Pro is an optional one-time in-app purchase.' },
+              featureList: FEATURES.map((f) => f.title),
+              inLanguage: LANGUAGES.map((l) => l.lang),
+              screenshot: [`${site.url}/assets/screens/editor-light.jpg`, `${site.url}/assets/screens/library-light.jpg`, `${site.url}/assets/screens/record-light.jpg`],
+              ...(site.appStoreUrl || site.playStoreUrl ? { sameAs: [site.appStoreUrl, site.playStoreUrl].filter(Boolean) } : {}),
+            },
+            { '@type': 'FAQPage', '@id': `${site.url}/#faq`, mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+          ],
         }}
       />
 
       <section className="hero" id="top">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="badge badge-sage" data-h><span className="pulse" />Offline engine ready</p>
-            <h1 data-h>Speech becomes text, <span className="soft">and never leaves the device.</span></h1>
-            <p className="lede" data-h>Record or import audio and get timestamped, editable text. It all runs on your phone, with no account and no upload.</p>
+            <p className="badge badge-sage" data-h><span className="pulse" />Offline transcription for iPhone and Android</p>
+            <h1 data-h>Speech becomes text, <span className="soft">and never leaves your phone.</span></h1>
+            <p className="lede" data-h>Transcribe recordings, videos and voice notes, follow conversations with live captions, and get speaker labels and summaries. It all runs on your phone, with no account, no upload and no subscription.</p>
             <div className="cta-row" data-h>
               <a className="btn" href="#get">Get the app <span className="btn-ico"><Icon name="arrow" /></span></a>
               <a className="btn btn-ghost" href="#how">See how it works</a>
@@ -84,6 +121,25 @@ export default function Home() {
 
       <section className="section offline" id="offline" aria-labelledby="offline-h">
         <OfflineSection />
+      </section>
+
+      <section className="section features-home" id="features" aria-labelledby="feat-h">
+        <div className="wrap">
+          <h2 id="feat-h" data-r>Everything you need from a recording, on one private app.</h2>
+          <p className="sub" data-r>Each of these runs on the phone. The newest arrived in the latest update.</p>
+          <ul className="feat-grid">
+            {FEATURES.map((f) => (
+              <li key={f.href} data-r>
+                <Link href={f.href}>
+                  {f.isNew && <span className="feat-new">New</span>}
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                  <span className="more">Learn more</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="section how" id="how" aria-labelledby="how-h">
@@ -140,13 +196,13 @@ export default function Home() {
           <h2 id="who-h" data-r>Made for audio that shouldn&apos;t travel.</h2>
           <div className="bento">
             <article className="cell cell-purple" data-r>
-              <h3>Journalists and researchers</h3>
-              <p>Transcribe a confidential interview without handing the recording to anyone else&apos;s server.</p>
-              <ul className="chips"><li>MP3</li><li>M4A</li><li>WAV</li><li>AAC</li><li>FLAC</li></ul>
+              <h3><Link href="/use-cases/interview-transcription/">Journalists and researchers</Link></h3>
+              <p>Transcribe a confidential interview, with speaker labels, without handing the recording to anyone else&apos;s server.</p>
+              <ul className="chips"><li>MP3</li><li>M4A</li><li>WAV</li><li>OGG</li><li>MP4</li><li>MOV</li></ul>
             </article>
             <article className="cell cell-plain" data-r>
-              <h3>Students</h3>
-              <p>Capture a whole lecture in a hall with no signal, then search it before the exam.</p>
+              <h3><Link href="/use-cases/lecture-transcription/">Students</Link></h3>
+              <p>Capture a whole lecture in a hall with no signal, bookmark what matters, then search it before the exam.</p>
               <p className="find" aria-label="Example search for due process, with three matches in a lecture"><span className="find-q">due process</span><span className="mono find-n">3 matches</span></p>
             </article>
             <article className="cell cell-sand" data-r>
@@ -155,12 +211,20 @@ export default function Home() {
               <p className="big-mono" aria-hidden="true">AES-256</p>
             </article>
             <article className="cell cell-sage" data-r>
-              <h3>Creators</h3>
-              <p>Make subtitles for your videos locally and drop them into your editor.</p>
+              <h3><Link href="/features/srt-subtitle-generator/">Creators</Link></h3>
+              <p>Import a video, check the words, and export SRT or VTT subtitles for your editor.</p>
               <pre className="mini" aria-label="Example of an SRT subtitle cue">{`1
 00:00:04,000 --> 00:00:09,200
 Before we start, this recording
 stays on my phone.`}</pre>
+            </article>
+            <article className="cell cell-plain" data-r>
+              <h3><Link href="/features/live-captions/">Deaf and hard of hearing</Link></h3>
+              <p>Full-screen captions in large type, with a box to type your reply. No signal needed.</p>
+            </article>
+            <article className="cell cell-purple" data-r>
+              <h3><Link href="/use-cases/meeting-transcription/">Teams and meetings</Link></h3>
+              <p>Put the phone on the table and get a transcript, speaker labels and action items, with no bot in the call and no upload.</p>
             </article>
           </div>
         </div>
@@ -175,10 +239,11 @@ stays on my phone.`}</pre>
               <h3>Free</h3>
               <p className="plan-note">The core app, for as long as you want it.</p>
               <ul className="ticks">
-                <li>Unlimited live dictation</li>
+                <li>Unlimited live dictation and live captions</li>
                 <li>Tiny and Base models</li>
-                <li>Import files up to 15 minutes</li>
-                <li>One file at a time</li>
+                <li>Import audio and video up to 15 minutes, one at a time</li>
+                <li>Speaker labels and on-device summaries</li>
+                <li>Translate to English, custom words, bookmarks</li>
                 <li>Export TXT and Markdown</li>
               </ul>
             </article>
@@ -190,7 +255,7 @@ stays on my phone.`}</pre>
                 <li>Small and Medium models</li>
                 <li>Import files of any length</li>
                 <li>Queue several files at once</li>
-                <li>Export SRT and VTT subtitles</li>
+                <li>Export SRT and VTT subtitles, with styling</li>
               </ul>
             </article>
           </div>

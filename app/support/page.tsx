@@ -13,8 +13,8 @@ const HELP = [
   {
     group: 'Getting started',
     items: [
-      { q: 'Which phones are supported?', a: 'iPhones on iOS 16 or later and Android phones on Android 10 or later. The app also runs on iPad.' },
-      { q: 'Do I need an internet connection?', a: 'Only to download a larger model, or to buy or restore Pro. Recording, transcribing, searching, editing and exporting all work offline. The Tiny model comes installed.' },
+      { q: 'Which phones are supported?', a: 'iPhones on iOS 16.4 or later and Android phones on Android 10 or later. The app also runs on iPad.' },
+      { q: 'Do I need an internet connection?', a: 'Only to download an optional model (a larger speech model, the 29 MB speaker models or the 1.1 GB summary model), or to buy or restore Pro. Recording, transcribing, captions, speaker labels, summaries, translation, searching, editing and exporting all work offline. The Tiny model comes installed.' },
       { q: 'Why does the app ask for the microphone?', a: 'It needs the microphone to record and transcribe you live. Audio stays on your phone. If you declined, you can turn access back on in your phone’s Settings, and you can still import files without it.' },
     ],
   },
@@ -23,7 +23,9 @@ const HELP = [
     items: [
       { q: 'A model says "Not recommended". What does that mean?', a: 'The model looks too large for your phone’s memory, and the app says why. Use a smaller model for reliable results.' },
       { q: 'My model download failed.', a: 'Check your connection and free storage space, then try again. The sizes are 142 MB for Base, 466 MB for Small and 1.5 GB for Medium.' },
-      { q: 'How can I get better accuracy?', a: 'Record close to the speaker with as little background noise as you can, choose the language yourself if detection gets it wrong, and try a larger model. Larger models are more accurate, and results vary by language and voice.' },
+      { q: 'Why don’t I see the summary option?', a: 'Summaries need Apple Intelligence on iOS 26, or a phone with about 6 GB of memory or more for the downloadable open model. On other phones the option is hidden. On iPhone, Apple Intelligence must be turned on in Settings and may need time to finish setting up.' },
+      { q: 'Speaker labels are wrong. What can I do?', a: 'Tell EchoLocal how many people speak, then run Label speakers again. Similar voices and people talking over each other are harder. You can rename a speaker or move any passage to a different speaker in the editor.' },
+      { q: 'How can I get better accuracy?', a: 'Record close to the speaker with as little background noise as you can, choose the language yourself if detection gets it wrong, add names and jargon to Custom words, and try a larger model. Larger models are more accurate, and results vary by language and voice.' },
     ],
   },
   {

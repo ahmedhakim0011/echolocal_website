@@ -5,11 +5,12 @@ import { Footer, Nav } from '@/components/Chrome';
 import { site } from '@/lib/site';
 import './globals.css';
 import './site.css';
+import './pages.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'EchoLocal: offline speech-to-text for iPhone and Android',
+    default: 'EchoLocal: Offline Transcription App for iPhone and Android',
     template: '%s | EchoLocal',
   },
   description: site.description,
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: site.name,
-    title: 'EchoLocal: speech becomes text, and never leaves the device',
-    description: 'Offline transcription for iPhone and Android. No account, no upload.',
+    title: 'EchoLocal: offline transcription that never leaves your phone',
+    description: 'Speech to text, live captions, speaker labels and summaries on iPhone and Android. No account, no upload, no subscription.',
     images: ['/assets/brand/og.png'],
   },
   twitter: { card: 'summary_large_image' },

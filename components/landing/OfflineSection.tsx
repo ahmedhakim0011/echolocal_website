@@ -5,11 +5,14 @@ import { Icon } from '../Icons';
 
 const ROWS = [
   { label: 'Dictate with live text' },
-  { label: 'Import and transcribe audio files' },
+  { label: 'Import audio and video files' },
+  { label: 'Live captions' },
+  { label: 'Speaker labels and summaries' },
+  { label: 'Translate to English' },
   { label: 'Search every transcript' },
   { label: 'Edit and play back' },
   { label: 'Export a file' },
-  { label: 'Download a larger model', needs: true },
+  { label: 'Download an optional model', needs: true },
   { label: 'Buy or restore Pro', needs: true },
 ];
 
@@ -20,7 +23,7 @@ export default function OfflineSection() {
     <div className="wrap offline-grid">
       <div className="offline-copy" data-r>
         <h2 id="offline-h">Airplane mode changes almost nothing.</h2>
-        <p className="sub">The speech model runs on your phone, so recording, transcribing and editing never need a connection. Try the switch.</p>
+        <p className="sub">The speech model runs on your phone, so recording, transcribing, captions, summaries and editing never need a connection. Try the switch.</p>
         <button className="switch" type="button" role="switch" aria-checked={on} onClick={() => setOn(!on)}>
           <span className="switch-ico"><Icon name="plane" /></span>
           <span className="switch-label">Airplane mode</span>

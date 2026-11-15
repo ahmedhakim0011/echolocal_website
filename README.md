@@ -30,6 +30,9 @@ The Content Security Policy only applies to builds, so test with `build` and `pr
 | `components/landing/` | Interactive landing page parts: airplane switch, transcript demo, motion |
 | `components/blog/visuals.tsx` | Article visuals: data flow, risk ladder, model chart, subtitle comparison |
 | `content/posts/` | One file per article |
+| `content/pages/` | Feature, use-case and comparison pages, as data. `components/LandingTemplate.tsx` renders them |
+| `docs/seo-keyword-strategy.md` | Keyword map, evidence and GEO measures. Raw research in `docs/research/` |
+| `public/llms.txt` | Plain-text fact sheet for AI answer engines. Keep it in step with the app |
 | `lib/images.ts` | Every outside photo, with its creator and license |
 | `lib/site.ts` | Site settings and launch placeholders |
 
@@ -38,6 +41,12 @@ The Content Security Policy only applies to builds, so test with `build` and `pr
 1. Copy a file in `content/posts/` and edit its `meta` and body.
 2. Register it in `lib/posts.ts`.
 3. Put photos in `public/assets/blog/` and add each to `lib/images.ts`. The credit then appears on the article and on `/licenses`.
+
+## Adding a landing page
+
+1. Add an entry to `content/pages/features.ts`, `use-cases.ts` or `compare.ts`. Routes, the sitemap, the footer, and the JSON-LD (breadcrumbs, FAQ, HowTo) follow automatically.
+2. Target one keyword that has evidence in `docs/seo-keyword-strategy.md`, and check every claim against `echo_local_app/docs/production-readiness.md`.
+3. Add the page to `public/llms.txt`.
 
 ## Rules worth keeping
 
