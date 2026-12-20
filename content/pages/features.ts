@@ -349,7 +349,7 @@ export const featurePages: LandingPage[] = [
       ['Internet', 'Only for that download'],
       ['Editing', 'Rename a speaker everywhere, or move a passage to someone else'],
       ['Export', 'Labels in every format; VTT uses voice tags'],
-      ['Price', 'Free'],
+      ['Price', '3 recordings a month free; unlimited with Pro'],
     ],
     blocks: [
       {
@@ -380,7 +380,7 @@ export const featurePages: LandingPage[] = [
     slug: 'ai-meeting-notes',
     name: 'On-device summaries',
     title: 'Offline AI Meeting Notes and Summaries',
-    description: 'Get a summary and action items from any transcript, made by an AI model on your phone. No cloud, no account, no meeting bot. Free in EchoLocal.',
+    description: 'Get a summary and action items from any transcript, made by an AI model on your phone. No cloud, no account, no meeting bot. 3 a month free.',
     eyebrow: 'Summaries',
     h1: 'AI meeting notes that never leave the room.',
     lede: 'EchoLocal summarises a transcript and pulls out action items with an AI model running on your phone. No bot joins the call and no text goes to a server.',
@@ -391,7 +391,7 @@ export const featurePages: LandingPage[] = [
       ['Android and other iPhones', 'Qwen3 1.7B, a 1.1 GB one-time download, on phones with about 6 GB of memory or more'],
       ['Output', 'A short summary and action items with owners and dates when they are mentioned'],
       ['Internet', 'Only for the one-time download'],
-      ['Price', 'Free'],
+      ['Price', '3 a month free; unlimited with Pro'],
     ],
     blocks: [
       {

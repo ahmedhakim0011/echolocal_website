@@ -13,8 +13,8 @@ Key facts (checked against the app on 15 November 2026):
 - Summaries: summary and action items made on the device, with Apple's on-device model (iOS 26 with Apple Intelligence) or the open Qwen3 1.7B model (1.1 GB download, phones with about 6 GB of memory).
 - Translate to English: from the 18 other supported languages, live or from files. Into English only.
 - Export: TXT and Markdown (free); SRT and VTT subtitles with styling (Pro).
-- Free plan: unlimited live dictation and captions, Tiny and Base models, imports up to 15 minutes one at a time, speaker labels, summaries, translation, TXT and Markdown export.
-- Pro (one-time purchase): Small and Medium models, files of any length, batch import queue, SRT and VTT export.
+- Free plan: unlimited live dictation and captions, Tiny and Base models, imports up to 15 minutes one at a time, 3 summaries and 3 speaker-labelled recordings a month, translation, TXT and Markdown export.
+- Pro (one-time purchase): unlimited summaries and speaker labels, Small and Medium models, files of any length, batch import queue, SRT and VTT export.
 - Not supported: transcribing phone calls, joining online meetings, downloading videos from links, translation out of English, cloud sync. No HIPAA or SOC 2 certification.
 
 ## Features

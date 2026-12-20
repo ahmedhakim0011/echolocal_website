@@ -40,7 +40,7 @@ export default function Privacy() {
               <tr><th scope="row">Transcripts</th><td>No</td><td>Encrypted on your device</td></tr>
               <tr><th scope="row">Settings</th><td>No</td><td>On your device</td></tr>
               <tr><th scope="row">Exports</th><td>No</td><td>Only where you send them, through the share sheet or a save dialog</td></tr>
-              <tr><th scope="row">Purchases</th><td>No</td><td>Handled by Apple or Google. The app learns only whether Pro was bought</td></tr>
+              <tr><th scope="row">Purchases</th><td>Purchase record only</td><td>Apple or Google takes the payment. Our purchase provider, RevenueCat, records the purchase against a random app ID</td></tr>
             </tbody>
           </table>
         </div>
@@ -49,7 +49,7 @@ export default function Privacy() {
         <p>Only in two cases, and only when you ask:</p>
         <ul>
           <li><strong>Downloading a model.</strong> This covers the larger speech models, the speaker-label models and the open summary model. The app makes an HTTPS request to the service hosting the model file, currently Hugging Face. That service can see your IP address and which model you requested, as with any download, and handles that information under its own policies. The request contains none of your audio or text.</li>
-          <li><strong>Buying or restoring Pro.</strong> This goes through the App Store or Google Play, under Apple’s or Google’s terms and privacy policies. We don’t receive your payment details.</li>
+          <li><strong>Buying or restoring Pro.</strong> This goes through the App Store or Google Play, under Apple’s or Google’s terms and privacy policies, and through RevenueCat, which confirms the purchase. RevenueCat receives a random app ID, the purchase record, basic device details such as the operating system version and an approximate location (country) worked out from your IP address, never your audio or text. After you buy, the app also checks with it when it starts. We don’t receive your payment details.</li>
         </ul>
 
         <p>Summaries on iPhones with Apple Intelligence use Apple’s on-device model through the system, not a server. The app does not use Apple’s Private Cloud Compute or any other online model.</p>

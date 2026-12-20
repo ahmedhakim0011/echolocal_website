@@ -60,7 +60,7 @@ const FAQ = [
   { q: 'How accurate is it?', a: 'It depends on the language, the speaker, the recording and the model. Larger models are more accurate. Try your own audio on Tiny and Base, which are free.' },
   { q: 'Is it HIPAA compliant?', a: 'EchoLocal has no HIPAA or SOC 2 certification. Keeping audio on the device can support your obligations, but check with your compliance team before using it for regulated work.' },
   { q: 'Which phones does it run on?', a: 'iPhones and iPads on iOS 16.4 or later and Android phones on Android 10 or later. If a model is too large for your phone\'s memory, the app marks it "Not recommended" and says why. Summaries need Apple Intelligence on iOS 26, or a phone with about 6 GB of memory.' },
-  { q: 'Is there a subscription?', a: 'No. The free plan has no time limit. Pro is a one-time purchase that adds the larger models, files of any length, batch import and SRT and VTT subtitles.' },
+  { q: 'Is there a subscription?', a: 'No. The free plan has no time limit. Pro is a one-time purchase that adds unlimited summaries and speaker labels, the larger models, files of any length, batch import and SRT and VTT subtitles.' },
   { q: 'Can it transcribe video and WhatsApp voice messages?', a: 'Yes. Import MP4, MOV, MKV, WebM and other videos, or share a WhatsApp voice note to EchoLocal. Only the audio is used, and it is transcribed on the phone.' },
 ];
 
@@ -242,7 +242,7 @@ stays on my phone.`}</pre>
                 <li>Unlimited live dictation and live captions</li>
                 <li>Tiny and Base models</li>
                 <li>Import audio and video up to 15 minutes, one at a time</li>
-                <li>Speaker labels and on-device summaries</li>
+                <li>3 on-device summaries and 3 speaker-labelled recordings a month</li>
                 <li>Translate to English, custom words, bookmarks</li>
                 <li>Export TXT and Markdown</li>
               </ul>
@@ -252,6 +252,7 @@ stays on my phone.`}</pre>
               <p className="plan-note">One-time purchase. Works offline after that.</p>
               <ul className="ticks">
                 <li>Everything in Free</li>
+                <li>Unlimited summaries and speaker labels</li>
                 <li>Small and Medium models</li>
                 <li>Import files of any length</li>
                 <li>Queue several files at once</li>

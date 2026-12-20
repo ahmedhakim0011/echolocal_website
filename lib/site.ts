@@ -18,4 +18,4 @@ export const site = {
   playStoreUrl: null as string | null,
 };
 
-export const LEGAL_UPDATED = '15 November 2026';
+export const LEGAL_UPDATED = '20 December 2026';
